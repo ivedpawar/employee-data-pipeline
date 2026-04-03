@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:13
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: employee_db
+    ports:
+      - "5432:5432"
+
+  spark:
+    image: apache/spark:3.5.0
+    container_name: spark
+    command: tail -f /dev/null
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
